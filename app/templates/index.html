@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 shadow rounded">
+  <h1 class="text-3xl font-semibold mb-2">Live Football — Today</h1>
+  <p class="text-slate-600 mb-4">Live matches & notifications. Powered by API-Football.</p>
+
+  <div id="notifications" class="mb-4"></div>
+
+  <div class="grid grid-cols-3 gap-4">
+    <div class="col-span-2">
+      <div class="bg-slate-50 p-4 rounded shadow">
+        <h2 class="font-medium mb-2">Live Feed</h2>
+        <div id="feed">No events yet.</div>
+      </div>
+    </div>
+    <div>
+      <div class="bg-slate-50 p-4 rounded shadow">
+        <h2 class="font-medium mb-2">Quick Links</h2>
+        <a class="inline-block mt-2 bg-blue-600 text-white px-3 py-2 rounded" href="/matches">Open Matches</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

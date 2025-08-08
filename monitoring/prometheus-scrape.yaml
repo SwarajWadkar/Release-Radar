@@ -1,0 +1,16 @@
+# If you're using kube-prometheus-stack this may not be necessary.
+# Example ServiceMonitor snippet (if using Prometheus Operator):
+# apiVersion: monitoring.coreos.com/v1
+# kind: ServiceMonitor
+# metadata:
+#   name: release-radar
+#   labels:
+#     release: monitoring
+# spec:
+#   selector:
+#     matchLabels:
+#       app: release-radar
+#   endpoints:
+#   - port: http
+#     path: /metrics
+#     interval: 30s

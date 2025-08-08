@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-radar-v2
+  labels:
+    app: release-radar
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: release-radar
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: release-radar
+        version: v2
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "80"
+    spec:
+      containers:
+        - name: release-radar
+          image: <YOUR_DOCKERHUB>/release-radar:v2
+          env:
+            - name: API_FOOTBALL_KEY
+              value: "<YOUR_API_KEY>"
+            - name: APP_VERSION
+              value: "v2"
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
